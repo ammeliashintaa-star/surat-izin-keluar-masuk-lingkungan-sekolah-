@@ -1,0 +1,606 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap');
+
+/* =========================================
+   CSS VARIABLES — White + Light Blue
+   ========================================= */
+:root {
+    --blue-deep:    #1a6fc4;
+    --blue-mid:     #3b9edd;
+    --blue-soft:    #6ec6f5;
+    --blue-pale:    #ddf0fb;
+    --blue-faint:   #f0f8ff;
+    --white:        #ffffff;
+    --text-dark:    #0d2b4e;
+    --text-body:    #2c4a6e;
+    --text-muted:   #6a8caa;
+    --border:       #cce4f7;
+    --shadow-sm:    0 2px 8px rgba(26, 111, 196, 0.08);
+    --shadow-md:    0 8px 28px rgba(26, 111, 196, 0.14);
+    --shadow-lg:    0 20px 56px rgba(26, 111, 196, 0.18);
+}
+
+/* =========================================
+   RESET & BASE
+   ========================================= */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: linear-gradient(145deg, #e8f4fd 0%, #f5fbff 40%, #ffffff 100%);
+    background-attachment: fixed;
+    color: var(--text-body);
+    min-height: 100vh;
+}
+
+/* Center layout untuk form/welcome */
+body.centered {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+/* =========================================
+   CARD / CONTAINER (Form & Welcome)
+   ========================================= */
+.container {
+    background: var(--white);
+    width: 100%;
+    max-width: 460px;
+    padding: 44px 40px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Gradient strip atas */
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--blue-deep), var(--blue-soft), var(--white), var(--blue-soft), var(--blue-deep));
+}
+
+/* Blur blob dekoratif pojok kanan bawah */
+.container::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(110,198,245,0.15) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* =========================================
+   WELCOME SCREEN
+   ========================================= */
+.welcome-screen {
+    text-align: center;
+}
+
+.welcome-screen .school-badge {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    box-shadow: 0 6px 20px rgba(26, 111, 196, 0.3);
+}
+
+.welcome-screen h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    letter-spacing: 0.3px;
+}
+
+.welcome-screen .subtitle {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 32px;
+}
+
+/* =========================================
+   BUTTON
+   ========================================= */
+.btn {
+    background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
+    color: var(--white);
+    border: none;
+    padding: 13px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.25s ease;
+    letter-spacing: 0.3px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    transition: left 0.4s ease;
+}
+
+.btn:hover {
+    background: linear-gradient(135deg, var(--blue-mid), var(--blue-deep));
+    box-shadow: 0 6px 20px rgba(26, 111, 196, 0.35);
+    transform: translateY(-1px);
+}
+
+.btn:hover::after {
+    left: 100%;
+}
+
+.btn:active {
+    transform: translateY(0) scale(0.99);
+}
+
+/* =========================================
+   FORM
+   ========================================= */
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--blue-deep);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    background-color: var(--blue-faint);
+    color: var(--text-dark);
+    transition: all 0.2s ease;
+    appearance: none;
+}
+
+.form-control:hover {
+    border-color: var(--blue-soft);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--blue-mid);
+    background-color: var(--white);
+    box-shadow: 0 0 0 3.5px rgba(59, 158, 221, 0.2);
+}
+
+.form-control::placeholder {
+    color: #a8c4dc;
+}
+
+/* =========================================
+   KERTAS ELEKTRONIK (Surat Izin)
+   ========================================= */
+.kertas-elektronik {
+    background: var(--white);
+    width: 100%;
+    max-width: 740px;
+    margin: 48px auto;
+    padding: 60px 64px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+/* Gradient strip atas */
+.kertas-elektronik::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 7px;
+    background: linear-gradient(90deg, var(--blue-deep) 0%, var(--blue-soft) 50%, var(--blue-deep) 100%);
+    border-radius: 4px 4px 0 0;
+}
+
+/* Watermark */
+.kertas-elektronik::after {
+    content: 'SMK PUSDIKHUBAD';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-30deg);
+    font-family: 'Playfair Display', serif;
+    font-size: 60px;
+    font-weight: 700;
+    color: rgba(59, 158, 221, 0.05);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 4px;
+    z-index: 0;
+}
+
+.kertas-elektronik > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================================
+   KOP SURAT
+   ========================================= */
+.kop-surat {
+    display: flex;
+    align-items: center;
+    padding-bottom: 22px;
+    gap: 20px;
+}
+
+.logo-sekolah {
+    width: 88px !important;
+    max-width: 88px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.08));
+}
+
+.logo-placeholder {
+    width: 88px;
+    height: 88px;
+    background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--white);
+    text-align: center;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 14px rgba(26, 111, 196, 0.25);
+}
+
+.kop-teks h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 5px;
+}
+
+.kop-teks p {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Divider kop — gradient biru */
+.kop-divider,
+.kop-surat + * {
+    margin-top: 0;
+}
+
+.kop-surat {
+    border-bottom: 2px solid transparent;
+    border-image: linear-gradient(90deg, var(--blue-deep), var(--blue-soft), transparent) 1;
+}
+
+/* =========================================
+   JUDUL SURAT
+   ========================================= */
+.kertas-elektronik > h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text-dark);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    margin: 28px 0 8px;
+    padding-bottom: 12px;
+    position: relative;
+}
+
+.kertas-elektronik > h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 56px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue-mid), var(--blue-soft));
+    border-radius: 2px;
+}
+
+/* =========================================
+   ISI SURAT
+   ========================================= */
+.isi-surat {
+    margin-top: 28px;
+}
+
+.isi-surat > p:first-child {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 15px;
+    color: var(--text-body);
+    line-height: 1.7;
+}
+
+.isi-surat table {
+    width: 100%;
+    margin-top: 16px;
+    border-collapse: collapse;
+}
+
+.isi-surat tr {
+    transition: background-color 0.15s;
+}
+
+.isi-surat tr:hover {
+    background: linear-gradient(90deg, var(--blue-faint), var(--white));
+}
+
+.isi-surat td {
+    padding: 13px 10px;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 15px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-body);
+    vertical-align: top;
+}
+
+.isi-surat td:first-child {
+    width: 32%;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 13.5px;
+    color: var(--blue-deep);
+    letter-spacing: 0.2px;
+    padding-left: 0;
+}
+
+.isi-surat td:last-child {
+    padding-right: 0;
+}
+
+.isi-surat td strong {
+    color: var(--text-dark);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+}
+
+/* Catatan italic */
+.isi-surat p[style*="italic"],
+.isi-surat .catatan {
+    margin-top: 20px !important;
+    padding: 11px 16px;
+    background: var(--blue-faint);
+    border-left: 3px solid var(--blue-soft);
+    border-radius: 0 6px 6px 0;
+    font-size: 13px !important;
+    color: var(--text-muted) !important;
+    line-height: 1.6;
+}
+
+/* =========================================
+   TANDA TANGAN
+   ========================================= */
+.ttd-section {
+    margin-top: 56px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.ttd-box {
+    text-align: center;
+    width: 210px;
+}
+
+.ttd-box p {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 14px;
+    color: var(--text-body);
+    line-height: 1.8;
+}
+
+.ttd-space {
+    height: 88px;
+    border-bottom: 1.5px solid var(--blue-deep);
+    margin: 10px 20px;
+    position: relative;
+}
+
+.ttd-space::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 50%;
+    transform: translateX(-50%);
+    width: 6px; height: 6px;
+    background: var(--blue-mid);
+    border-radius: 50%;
+}
+
+.ttd-box .nama-ttd,
+.ttd-box p[style*="bold"] {
+    font-family: 'DM Sans', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 14px !important;
+    color: var(--text-dark) !important;
+    text-decoration: underline !important;
+    text-decoration-color: var(--blue-soft) !important;
+    text-underline-offset: 3px !important;
+}
+
+/* =========================================
+   TOMBOL CETAK
+   ========================================= */
+.btn-print {
+    position: absolute;
+    top: -52px;
+    right: 0;
+    width: auto !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 24px;
+    background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 14px rgba(26, 111, 196, 0.3);
+    letter-spacing: 0.3px;
+}
+
+.btn-print:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(26, 111, 196, 0.4);
+}
+
+.btn-print:active {
+    transform: translateY(0);
+}
+
+/* =========================================
+   PRINT MEDIA
+   ========================================= */
+@media print {
+    body {
+        background: var(--white) !important;
+        padding: 0 !important;
+    }
+
+    .kertas-elektronik {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+        margin: 0 !important;
+        padding: 40px !important;
+        max-width: 100% !important;
+    }
+
+    .kertas-elektronik::before {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .btn-print {
+        display: none !important;
+    }
+
+    .isi-surat tr:hover {
+        background: transparent !important;
+    }
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 768px) {
+    .kertas-elektronik {
+        padding: 36px 28px;
+        margin: 24px 16px;
+    }
+
+    .kop-teks h2 {
+        font-size: 18px;
+    }
+
+    .isi-surat td:first-child {
+        width: 38%;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 32px 24px;
+    }
+
+    .kertas-elektronik {
+        padding: 28px 20px;
+    }
+
+    .kop-surat {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .kop-teks h2 {
+        font-size: 16px;
+        letter-spacing: 0.8px;
+    }
+
+    .isi-surat td {
+        font-size: 14px;
+    }
+
+    .isi-surat td:first-child {
+        width: 42%;
+    }
+}
+
+.kertas-elektronik {
+    min-height: 1000px;
+}
+
+.isi-surat table {
+    margin-top: 24px;
+}
+
+.ttd-section {
+    margin-top: 120px;
+}
+
+.kop-teks h2 {
+    font-size: 28px;
+}
+
+.kop-teks p {
+    font-size: 13px;
+}
+
+.logo-sekolah {
+    width: 75px !important;
+}
+
+.isi-surat td {
+    padding: 18px 10px;
+}
